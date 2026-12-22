@@ -112,13 +112,3 @@ Speedup = Sequential Execution Time / Parallel Execution Time
 ### 10. Why might multiprocessing introduce additional overhead?
 
 **Three sources of overhead:** (1) **Process creation**: Starting 8 Python interpreters takes time. (2) **Memory**: Each process has independent GIL and Python runtime (~400 MB each). (3) **Inter-process communication**: Serializing/deserializing task arguments and results adds latency. Despite overhead, multiprocessing achieves 4.35x speedup because true parallelism outweighs these costs.
-
-## Key Insights
-
-- **GIL is the bottleneck** for CPU-bound multithreading tasks in Python
-- **Multiprocessing bypasses GIL** by using separate interpreters, enabling true parallelism
-- **Log parsing is CPU-bound**, not I/O-bound (regex matching is expensive)
-- **Optimal parallelism** requires worker count ≤ physical CPU cores
-- **Memory trade-off** (3.2 GB for multiprocessing) is worth 4.35x performance gain
-- **Thread pools fail for CPU-bound work** due to GIL serialization
-- **Multiprocessing is ideal** for CPU-intensive tasks despite higher memory usage
